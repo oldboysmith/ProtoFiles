@@ -1,0 +1,90 @@
+
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "io.grpc.examples.datastore";
+option java_outer_classname = "datastoreProto";
+option objc_class_prefix = "HLW";
+
+package semata.datastore.file.grpc;
+
+service DataStoreFile
+{
+    rpc Create (CreateRequest) returns (CreateReply) {}
+    rpc List (ListRequest) returns (ListReply) {}
+    rpc Delete (DeleteRequest) returns (DeleteReply) {}
+    rpc Copy (CopyRequest) returns (CopyReply) {}
+    rpc Move (MoveRequest) returns (MoveReply) {}
+}
+
+message CreateRequest
+{
+    string path = 1;
+    string encryptionKey = 2;
+}
+
+message CreateReply
+{
+    oneof result
+    {
+        DataStoreErrorDetails errorDetails = 1;
+    }
+}
+
+message ListRequest
+{
+    string path = 1;
+}
+
+message ListReply
+{
+    oneof result
+    {
+        DataStoreErrorDetails errorDetails = 1;
+        FileList files = 2;
+    }
+}
+
+message DeleteRequest
+{
+    string path = 1;
+}
+
+message DeleteReply
+{
+    DataStoreErrorDetails errorDetails = 1;
+}
+
+message CopyRequest
+{
+    string sourcePath = 1;
+    string destinationPath = 2;
+}
+
+message CopyReply
+{
+    DataStoreErrorDetails errorDetails = 1;
+}
+
+message MoveRequest
+{
+    string sourcePath = 1;
+    string destinationPath = 2;
+}
+
+message MoveReply
+{
+    DataStoreErrorDetails errorDetails = 1;
+}
+
+message FileList
+{
+    repeated string filename = 1;
+}
+
+message DataStoreErrorDetails
+{
+    int64 errorCode = 1;
+    string errorMessage = 2;
+}
+

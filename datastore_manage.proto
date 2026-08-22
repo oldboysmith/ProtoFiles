@@ -1,0 +1,33 @@
+
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "io.grpc.examples.datastore";
+option java_outer_classname = "datastoreProto";
+option objc_class_prefix = "HLW";
+
+package semata.datastore.manage.grpc;
+
+service DataStoreManage
+{
+    rpc GetStatus (GetStatusRequest) returns (GetStatusReply) {}
+    rpc Shutdown (ShutdownRequest) returns (ShutdownReply) {}
+}
+
+message GetStatusRequest
+{
+}
+
+message GetStatusReply
+{
+    string version = 1;
+}
+
+message ShutdownRequest
+{
+}
+
+message ShutdownReply
+{
+}
+
